@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { API_URL } from '../config';
+import { api, ApiError } from '../api/client';
 import '../styles/Login.css';
 
 function Login() {
@@ -18,26 +18,16 @@ function Login() {
   const handleStudentLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${API_URL}/api/auth/login-student`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: studentEmail, password: studentPass })
-      });
+      const data = await api.post('/api/auth/login-student', { email: studentEmail, password: studentPass }, { auth: false });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('role', 'student');
-        localStorage.setItem('userName', data.user.firstName);
-        localStorage.setItem('userId', data.user.id); // Guardamos el ID del estudiante
-        alert(`¡Bienvenido, ${data.user.firstName}!`);
-        navigate('/home-student');
-      } else {
-        alert(data.message);
-      }
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('role', 'student');
+      localStorage.setItem('userName', data.user.firstName);
+      localStorage.setItem('userId', data.user.id); // Guardamos el ID del estudiante
+      alert('Inicio de sesión exitoso');
+      navigate('/home-student');
     } catch (error) {
-      alert("Error de conexión con el servidor");
+      alert(error instanceof ApiError ? error.message : "Error de conexión con el servidor");
     }
   };
 
@@ -45,27 +35,17 @@ function Login() {
   const handleCompanyLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${API_URL}/api/auth/login-company`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: companyEmail, password: companyPass })
-      });
+      const data = await api.post('/api/auth/login-company', { email: companyEmail, password: companyPass }, { auth: false });
 
-      const data = await response.json();
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('role', 'company');
+      localStorage.setItem('userName', data.user.companyName);
+      localStorage.setItem('userId', data.user.id);
 
-      if (response.ok) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('role', 'company');
-        localStorage.setItem('userName', data.user.companyName);
-        localStorage.setItem('userId', data.user.id);
-
-        alert(`¡Bienvenido, ${data.user.companyName}!`);
-        navigate('/home-company');
-      } else {
-        alert(data.message);
-      }
+      alert('Inicio de sesión exitoso');
+      navigate('/home-company');
     } catch (error) {
-      alert("Error de conexión con el servidor");
+      alert(error instanceof ApiError ? error.message : "Error de conexión con el servidor");
     }
   };
 

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import offerRoutes from './routes/offerRoutes.js';
-import authRoutes from './routes/authRoutes.js'; // 👈 Cambiamos el nombre del import
+import authRoutes from './routes/authRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 
 // Configuration
@@ -19,7 +19,6 @@ app.use('/api/offers', offerRoutes);
 app.use('/api/applications', applicationRoutes);
 
 // Routes
-// Esto hace que todas las rutas dentro de authRoutes empiecen con /api/auth
 app.use('/api/auth', authRoutes); 
 
 // Database Connection

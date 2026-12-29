@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, model } from 'mongoose';
 
-// 1. Interface estandarizada en inglés para el Hito 2
+
 export interface IOffer extends Document {
   title: string;
   description: string;
@@ -15,7 +15,7 @@ export interface IOffer extends Document {
   updatedAt: Date;
 }
 
-// 2. Schema optimizado para la Arquitectura MERN
+
 const offerSchema = new Schema<IOffer>({
   title: {
     type: String,
@@ -26,10 +26,10 @@ const offerSchema = new Schema<IOffer>({
     type: String,
     required: [true, 'La descripción es obligatoria']
   },
-  // 🔗 CAMBIO CLAVE: 'companyId' para un populate transparente en el Backend
+  
   companyId: {
     type: Schema.Types.ObjectId,
-    ref: 'Company', // Debe coincidir con el nombre del modelo Company
+    ref: 'Company', 
     required: true
   },
   requirements: [{
@@ -53,13 +53,13 @@ const offerSchema = new Schema<IOffer>({
     enum: ['Active', 'Closed'],
     default: 'Active'
   },
-  // 🔗 CAMBIO CLAVE: 'applicants' para seguimiento de procesos
+  //Postulantes
   applicants: [{
     type: Schema.Types.ObjectId,
-    ref: 'Estudiante' // Debe coincidir con el nombre del modelo Student
+    ref: 'Student'
   }]
 }, { 
-  timestamps: true // Gestiona automáticamente createdAt y updatedAt
+  timestamps: true 
 });
 
 const Offer = model<IOffer>('Offer', offerSchema);

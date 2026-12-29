@@ -1,3 +1,7 @@
+/* ============================================================
+   LANDING PAGE — Estilos completos
+   ============================================================ */
+
 .landing-container {
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: #2d3748;
@@ -5,31 +9,75 @@
   min-height: 100vh;
 }
 
-/* NAVBAR PROFESIONAL */
+/* ── NAVBAR ───────────────────────────────────────────────── */
 .navbar {
   display: flex;
   justify-content: space-between;
-  padding: 1.5rem 10%;
+  padding: 1.25rem 8%;
   align-items: center;
   background: white;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
   color: #1a365d;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.3px;
 }
 
-/* HERO SECTION - REPARADO */
+.logo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2b6cb0;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.btn-acceso {
+  display: inline-block;
+  background-color: #2b6cb0;
+  color: white;
+  padding: 10px 22px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-acceso:hover {
+  background-color: #2c5282;
+  transform: translateY(-1px);
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
 .hero {
   text-align: center;
-  padding: 120px 15%;
-  background: linear-gradient(135deg, #ffffff 0%, #ebf8ff 100%);
+  padding: 100px 15% 120px;
+  background: linear-gradient(160deg, #ffffff 0%, #ebf8ff 60%, #bee3f8 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px; /* Separa el título, texto y botón automáticamente */
+  gap: 20px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #bee3f8;
+  color: #2b6cb0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
 }
 
 .hero h1 {
@@ -40,54 +88,261 @@
   margin: 0;
 }
 
-.hero p {
-  font-size: 1.2rem;
-  color: #4a5568;
-  max-width: 700px;
-  line-height: 1.6;
+.hero-highlight {
+  color: #2b6cb0;
 }
 
-/* BOTONES CON EFECTO */
+.hero p {
+  font-size: 1.15rem;
+  color: #4a5568;
+  max-width: 560px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── BOTÓN CTA ────────────────────────────────────────────── */
 .cta-button {
-  background-color: #3182ce;
+  display: inline-block;
+  background-color: #2b6cb0;
   color: white;
-  padding: 16px 32px;
+  padding: 15px 34px;
   text-decoration: none;
   border-radius: 8px;
-  font-weight: bold;
-  transition: transform 0.2s, background-color 0.2s;
-  box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(43, 108, 176, 0.35);
 }
 
 .cta-button:hover {
-  background-color: #2b6cb0;
+  background-color: #2c5282;
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43, 108, 176, 0.45);
 }
 
-/* TARJETAS DE BENEFICIOS */
+/* ── FEATURES ─────────────────────────────────────────────── */
 .features {
-  display: flex;
-  justify-content: center;
-  padding: 60px 10%;
-  gap: 30px;
-  margin-top: -50px; /* Las sube un poco para que muerdan el hero */
+  padding: 80px 8%;
+  background: white;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a365d;
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: #718096;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .feature-card {
-  background: white;
-  flex: 1;
-  padding: 40px;
-  border-radius: 15px;
+  background: #f7fafc;
+  padding: 52px 36px;
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .feature-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.09);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  background: #ebf8ff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  color: #2b6cb0;
+}
+
+.feature-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
 .feature-card h3 {
-  color: #2c5282;
-  margin-bottom: 15px;
+  color: #1a365d;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #718096;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── CÓMO FUNCIONA ────────────────────────────────────────── */
+.how-it-works {
+  padding: 80px 8%;
+  background: #f7fafc;
+}
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.step {
+  flex: 1;
+  max-width: 300px;
+  text-align: center;
+  padding: 0 28px;
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2b6cb0;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.step h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a365d;
+  margin-bottom: 10px;
+}
+
+.step p {
+  font-size: 1rem;
+  color: #718096;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.step-arrow {
+  font-size: 1.8rem;
+  color: #cbd5e0;
+  padding-top: 22px;
+  flex-shrink: 0;
+}
+
+/* ── ALCANCE DE LA PLATAFORMA ─────────────────────────────── */
+.scope-info {
+  padding: 48px 8%;
+  background: white;
+}
+
+.scope-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: #ebf8ff;
+  border: 1px solid #bee3f8;
+  border-left: 5px solid #2b6cb0;
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.scope-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scope-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a365d;
+  margin: 0 0 10px 0;
+}
+
+.scope-content p {
+  font-size: 0.97rem;
+  color: #4a5568;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── CTA EMPRESAS ─────────────────────────────────────────── */
+.company-cta {
+  background: #1a202c;
+  padding: 80px 15%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.company-cta h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.company-cta p {
+  font-size: 1rem;
+  color: #a0aec0;
+  max-width: 480px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cta-dark {
+  background: white;
+  color: #1a202c !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.cta-dark:hover {
+  background: #f7fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.footer {
+  background: #1a202c;
+  border-top: 1px solid #2d3748;
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #a0aec0;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
 }

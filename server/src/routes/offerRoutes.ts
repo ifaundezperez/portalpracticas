@@ -1,25 +1,28 @@
-import { Router } from 'express';
+import { Router, Response } from 'express';
 import Offer from '../models/Offer.js';
 import Application from '../models/Application.js';
+import { verifyToken, requireRole, requireSelf, AuthRequest } from '../middleware/auth.js';
 const router = Router();
 
 // --- POST: Crear una nueva oferta ---
-router.post('/crear', async (req, res) => {
+router.post('/create', verifyToken, requireRole('company'), async (req: AuthRequest, res: Response) => {
   try {
-    const { 
-      title,       // 👈 Usamos nombres en inglés para coincidir con el Front
-      description, 
-      companyId, 
-      requirements, 
-      salary, 
-      modality, 
-      location 
+    const {
+      title,
+      description,
+      requirements,
+      salary,
+      modality,
+      location
     } = req.body;
+
+    // El dueño de la oferta es siempre el usuario autenticado, nunca lo que venga en el body
+    const companyId = req.user!.id;
 
     const nuevaOferta = new Offer({
       title,
       description,
-      companyId,   // 👈 Debe coincidir con el campo de tu esquema Offer
+      companyId,
       requirements,
       salary,
       modality,
@@ -35,7 +38,6 @@ router.post('/crear', async (req, res) => {
 });
 
 // --- GET: Obtener todas las ofertas ---
-// 👈 IMPORTANTE: Usamos '/' para que la URL sea 'api/offers/' y coincida con el fetch()
 router.get('/', async (req, res) => {
   try {
     // Populamos companyId para traer el nombre de la empresa al Home del alumno
@@ -48,7 +50,7 @@ router.get('/', async (req, res) => {
 });
 
 // --- GET: Obtener ofertas de una empresa específica ---
-router.get('/empresa/:companyId', async (req, res) => {
+router.get('/company/:companyId', verifyToken, requireRole('company'), requireSelf('companyId'), async (req, res) => {
   try {
     const { companyId } = req.params;
     const ofertas = await Offer.find({ companyId }).sort({ createdAt: -1 });
@@ -59,7 +61,7 @@ router.get('/empresa/:companyId', async (req, res) => {
 });
 
 // --- PUT: Editar una oferta ---
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, requireRole('company'), async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
     const { title, description, location, salary, modality, requirements } = req.body;
@@ -68,6 +70,11 @@ router.put('/:id', async (req, res) => {
     const oferta = await Offer.findById(id);
     if (!oferta) {
       return res.status(404).json({ message: 'Oferta no encontrada' });
+    }
+
+    // Solo la empresa dueña de la oferta puede editarla
+    if (oferta.companyId.toString() !== req.user!.id) {
+      return res.status(403).json({ message: 'Acceso prohibido: esta oferta no te pertenece' });
     }
 
     // Actualizar solo los campos que vinieron en el request
@@ -87,7 +94,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // --- DELETE: Eliminar una oferta (las postulaciones se mantienen con referencia nula) ---
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, requireRole('company'), async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
 
@@ -95,6 +102,11 @@ router.delete('/:id', async (req, res) => {
     const oferta = await Offer.findById(id);
     if (!oferta) {
       return res.status(404).json({ message: 'Oferta no encontrada' });
+    }
+
+    // Solo la empresa dueña de la oferta puede eliminarla
+    if (oferta.companyId.toString() !== req.user!.id) {
+      return res.status(403).json({ message: 'Acceso prohibido: esta oferta no te pertenece' });
     }
 
     // Contar las postulaciones antes de eliminar

@@ -1,0 +1,40 @@
+/* Botón de imprimir CV */
+.cv-print-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+  z-index: 999;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cv-print-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.cv-print-btn:active {
+  transform: translateY(0);
+}
+
+/* Al imprimir: el botón no debe aparecer en el PDF/hoja impresa */
+@media print {
+  .cv-print-btn {
+    display: none !important;
+  }
+}

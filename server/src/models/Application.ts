@@ -1,21 +1,21 @@
-// server/src/models/Application.ts
 import mongoose, { Schema, Document, model } from 'mongoose';
 
 export interface IApplication extends Document {
   offerId: mongoose.Types.ObjectId;
   studentId: mongoose.Types.ObjectId;
   status: 'pending' | 'accepted' | 'rejected';
+  feedbackMessage?: string;
   createdAt: Date;
 }
 
 const applicationSchema = new Schema<IApplication>({
-  // 🚀 CAMBIO: De 'oferta' a 'offerId'
+  // Oferta
   offerId: {
     type: Schema.Types.ObjectId,
-    ref: 'Offer', // Asegúrate de que coincida con el nombre del modelo de ofertas
+    ref: 'Offer', 
     required: [true, 'El ID de la oferta es obligatorio']
   },
-  // Student reference
+  // Estudiante
   studentId: {
     type: Schema.Types.ObjectId,
     ref: 'Student',
@@ -25,6 +25,10 @@ const applicationSchema = new Schema<IApplication>({
     type: String,
     enum: ['pending', 'accepted', 'rejected'],
     default: 'pending'
+  },
+  feedbackMessage: {
+    type: String,
+    default: ''
   },
   createdAt: {
     type: Date,

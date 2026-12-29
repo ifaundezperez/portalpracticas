@@ -21,6 +21,10 @@ const StudentSchema = new Schema({
     experience: { type: [String], default: [] },
     projects: { type: [String], default: [] },
 
+    // REQUISITOS DE PRÁCTICA
+    requiredHours: { type: Number, default: 0 }, // Horas de práctica requeridas
+    hasUniversityInsurance: { type: Boolean, default: false }, // Tiene seguro de universidad
+
     // Fechas de carrera para el CV
     startDate: { type: Date },
     endDate: { type: Date },
